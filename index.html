@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#efe6d2">
+<title>OGTOOLS | Digital Utility Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bangers&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/style.css?v=2">
+</head><body>
+<div id="toast" class="toast" role="status"></div>
+<main id="authScreen" class="auth-shell">
+  <section class="auth-hero">
+    <div class="brand">OG<span>TOOLS</span></div><div class="hero-kicker">YOUR DIGITAL UTILITY HUB</div>
+    <h1>TOOLS DIGITAL.<br><span>ONE POWERFUL</span><br>WORKSPACE.</h1>
+    <p>Kelola kebutuhan digital dalam satu dashboard. Cepat, praktis, transparan, dan dirancang dengan keamanan sebagai prioritas.</p>
+    <div class="hero-points"><span>01 / LAYANAN DIGITAL</span><span>02 / SALDO TERINTEGRASI</span><span>03 / PEMBAYARAN QRIS</span></div>
+    <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-chip">OG<span>!</span></div><div class="hero-caption">BUILT FOR<br>THE NEXT MOVE</div></div>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-top"><span class="eyebrow">MEMBER ACCESS</span><span class="secure-dot">● SECURE CONNECTION</span></div>
+    <div class="auth-tabs"><button class="auth-tab active" data-auth="login">MASUK</button><button class="auth-tab" data-auth="register">DAFTAR</button></div>
+    <form id="loginForm" class="auth-form">
+      <h2>Welcome back.</h2><p>Masuk untuk melanjutkan ke workspace OGTOOLS.</p>
+      <label>EMAIL<input id="loginEmail" type="email" autocomplete="email" placeholder="nama@email.com" required></label>
+      <label>PASSWORD<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" minlength="8" required></label>
+      <button class="btn full" type="submit">MASUK KE DASHBOARD ↗</button>
+    </form>
+    <form id="registerForm" class="auth-form hidden">
+      <h2>Create account.</h2><p>Buat akun baru untuk mulai menggunakan OGTOOLS.</p>
+      <label>NAMA PENGGUNA<input id="registerName" type="text" autocomplete="name" maxlength="30" placeholder="Nama kamu" required></label>
+      <label>EMAIL<input id="registerEmail" type="email" autocomplete="email" placeholder="nama@email.com" required></label>
+      <label>PASSWORD<input id="registerPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Minimal 8 karakter" required></label>
+      <button class="btn full" type="submit">BUAT AKUN ↗</button>
+    </form>
+    <div class="auth-foot">Dengan melanjutkan, kamu menyetujui ketentuan penggunaan dan kebijakan privasi OGTOOLS.</div>
+  </section>
+</main>
+
+<div id="appScreen" class="app hidden">
+<header class="main-header"><div class="brand small">OG<span>TOOLS</span></div><div class="header-right"><div><div id="headerName" class="header-name">Member</div><div id="headerEmail" class="header-email"></div></div><div id="avatar" class="avatar">M</div><button id="logoutBtn" class="logout">KELUAR</button></div></header>
+<nav class="nav"><button class="active" data-page="home">BERANDA</button><button data-page="history">TRANSAKSI</button><button data-page="deposit">DEPOSIT</button><button data-page="settings">AKUN</button></nav>
+<section id="home" class="view active">
+ <div class="balance-banner"><div class="speed"></div><div class="stamp">MEMBER</div><div class="balance-label">▣ TOTAL SALDO</div><div id="balance" class="balance-amount">Rp0</div><div class="balance-desc">Saldo akun yang telah terverifikasi dan tersedia.</div><div class="banner-actions"><button class="btn light" data-go="deposit">+ ISI SALDO</button><button class="btn secondary" data-go="history">RIWAYAT</button></div></div>
+ <div class="section-head"><h2>TOOLS & SERVICES</h2><span>AUTHORIZED USE ONLY</span></div><div id="services" class="grid"></div>
+ <div class="section-head"><h2>PLATFORM NOTE</h2></div> <div class="info-box">OGTOOLS TIDAK BERTANGGUNG JAWAB ATAS PENYALAHGUNAAN USER</div>
+</section>
+<section id="tool" class="view"><button class="btn secondary back" data-go="home">← KEMBALI</button><div class="form-card"><div class="service-icon">✦</div><h2 id="toolTitle"></h2><p id="toolDesc"></p><div class="detail-row"><span>Biaya layanan</span><strong id="toolPrice"></strong></div><div id="toolFields"></div><div id="toolNotice" class="info-box"></div><button id="orderBtn" class="btn full">KIRIM PERMINTAAN</button></div></section>
+<section id="deposit" class="view"><div class="form-card"><div class="service-icon">▣</div><h2>TOP UP BALANCE</h2><p>Isi saldo melalui QRIS. Saldo hanya bertambah setelah pembayaran dikonfirmasi provider.</p><div class="detail-row"><span>Saldo saat ini</span><strong id="depositBalance">Rp0</strong></div><label class="field-label">NOMINAL DEPOSIT<input id="amount" type="number" min="10000" step="1000" placeholder="Minimal Rp10.000"></label><div class="quick-amounts"><button data-amount="10000">10K</button><button data-amount="25000">25K</button><button data-amount="50000">50K</button><button data-amount="100000">100K</button></div><button id="createDepositBtn" class="btn full">BUAT QRIS ↗</button><div id="qrPanel" class="qr-panel hidden"><h3>SCAN QRIS UNTUK BAYAR</h3><img id="qrImage" alt="QRIS pembayaran"><div id="qrTotal" class="qr-total"></div><div id="qrMeta" class="helper"></div><div id="qrStatus" class="status pending">MENUNGGU PEMBAYARAN</div><button id="checkPaymentBtn" class="btn secondary full">CEK STATUS PEMBAYARAN</button></div><p class="helper">Jangan tutup halaman sebelum status pembayaran diperbarui. QRIS memiliki batas waktu sesuai informasi provider.</p></div></section>
+<section id="history" class="view"><div class="section-head"><h2>TRANSACTION LOG</h2></div><div id="historyList" class="card"><div class="empty">Belum ada transaksi.</div></div></section>
+<section id="settings" class="view"><div class="form-card"><div class="service-icon">◉</div><h2>ACCOUNT PROFILE</h2><p>Terverifikasi</p><div class="detail-row"><span>Nama</span><strong id="profileName"></strong></div><div class="detail-row"><span>Email</span><strong id="profileEmail"></strong></div><div class="detail-row"><span>User ID</span><strong id="profileId" class="id-value"></strong></div><button id="logoutBtn2" class="btn danger full">KELUAR DARI AKUN</button></div></section>
+<footer class="footer">OGTOOLS · DIGITAL UTILITY HUB · 2026</footer>
+</div>
+<script type="module" src="./assets/app.js"></script>
+</body></html>

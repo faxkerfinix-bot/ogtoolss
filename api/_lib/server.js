@@ -1,0 +1,6 @@
+import { createClient } from '@supabase/supabase-js';
+export function adminClient(){const url=process.env.SUPABASE_URL;const key=process.env.SUPABASE_SERVICE_ROLE_KEY;if(!url||!key)throw new Error('Konfigurasi Supabase server belum lengkap.');return createClient(url,key,{auth:{autoRefreshToken:false,persistSession:false}})}
+export async function requireUser(req,supabase){const h=req.headers.authorization||'';const token=h.startsWith('Bearer ')?h.slice(7):'';if(!token)throw Object.assign(new Error('Silakan login terlebih dahulu.'),{status:401});const {data,error}=await supabase.auth.getUser(token);if(error||!data.user)throw Object.assign(new Error('Sesi login tidak valid.'),{status:401});return data.user}
+export function method(req,expected){if(req.method!==expected)throw Object.assign(new Error('Method tidak diizinkan.'),{status:405})}
+export function sendError(res,error){const status=error.status||500;res.status(status).json({error:status===500?'Terjadi kesalahan pada server.':error.message});if(status===500)console.error(error)}
+export function providerHeaders(){const key=process.env.RAMASHOP_API_KEY;if(!key)throw Object.assign(new Error('RAMASHOP_API_KEY belum diatur di Vercel.'),{status:503});return {'Content-Type':'application/json','X-API-Key':key}}
